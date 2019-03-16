@@ -30,10 +30,6 @@
 #include <stdbool.h>
 #include <string.h>
 
-#if PY_MAJOR_VERSION >= 3
-	#define PyBytes_AsString PyUnicode_AsUTF8
-#endif
-
 static PyObject *MalformedActionError;
 static PyObject *InvalidActionError;
 static PyObject *UnknownActionError;
@@ -82,11 +78,7 @@ add_to_attrs(PyObject *attrs, PyObject *key, PyObject *attr, bool concat)
 			oldstr = str = PyList_GET_ITEM(av, len - 1);
 			Py_INCREF(oldstr);
 			/* decrefing "attr" is handled by caller */
-#if PY_MAJOR_VERSION >= 3
 			str = PyUnicode_Concat(str, attr);
-#else
-			PyString_Concat(&str, attr);
-#endif
 			if (str == NULL)
 				return (-1);
 			return (PyList_SetItem(av, len - 1, str));
@@ -96,11 +88,7 @@ add_to_attrs(PyObject *attrs, PyObject *key, PyObject *attr, bool concat)
 	} else if (concat) {
 		Py_INCREF(av);
 		/* decrefing "attr" is handled by caller */
-#if PY_MAJOR_VERSION >= 3
 		av = PyUnicode_Concat(av, attr);
-#else
-		PyString_Concat(&av, attr);
-#endif
 		if (av == NULL)
 			return (-1);
 		ret = PyDict_SetItem(attrs, key, av);
@@ -306,13 +294,8 @@ fromstr(PyObject *self, PyObject *args, PyObject *kwdict)
 					CLEANUP_REFS;
 					return (NULL);
 				} else {
-#if PY_MAJOR_VERSION >= 3
 					hash = PyUnicode_FromStringAndSize(
 					    keystr, keysize);
-#else
-					hash = PyString_FromStringAndSize(
-					    keystr, keysize);
-#endif
 					if (hash == NULL) {
 						CLEANUP_REFS;
 						return (NULL);
@@ -327,13 +310,8 @@ fromstr(PyObject *self, PyObject *args, PyObject *kwdict)
 					state = WS;
 				}
 			} else if (str[i] == '=') {
-#if PY_MAJOR_VERSION >= 3
 				key = PyUnicode_FromStringAndSize(
 				    keystr, keysize);
-#else
-				key = PyString_FromStringAndSize(
-				    keystr, keysize);
-#endif
 				if (key == NULL) {
 					CLEANUP_REFS;
 					return (NULL);
@@ -356,11 +334,7 @@ fromstr(PyObject *self, PyObject *args, PyObject *kwdict)
 				 * Pool attribute key to reduce memory usage and
 				 * potentially improve lookup performance.
 				 */
-#if PY_MAJOR_VERSION >= 3
 				PyUnicode_InternInPlace(&key);
-#else
-				PyString_InternInPlace(&key);
-#endif
 
 				if (i == ks) {
 					malformed("impossible: missing key");
@@ -465,13 +439,8 @@ fromstr(PyObject *self, PyObject *args, PyObject *kwdict)
 					free(slashmap);
 					slashmap = NULL;
 
-#if PY_MAJOR_VERSION >= 3
 					attr = PyUnicode_FromStringAndSize(
 					    sattr, attrlen - o);
-#else
-					attr = PyString_FromStringAndSize(
-					    sattr, attrlen - o);
-#endif
 					if (attr == NULL) {
 						free(sattr);
 						CLEANUP_REFS;
@@ -480,13 +449,8 @@ fromstr(PyObject *self, PyObject *args, PyObject *kwdict)
 					free(sattr);
 				} else {
 					Py_XDECREF(attr);
-#if PY_MAJOR_VERSION >= 3
 					attr = PyUnicode_FromStringAndSize(
 					    &str[vs], i - vs);
-#else
-					attr = PyString_FromStringAndSize(
-					    &str[vs], i - vs);
-#endif
 					if (attr == NULL) {
 						CLEANUP_REFS;
 						return (NULL);
@@ -503,11 +467,7 @@ fromstr(PyObject *self, PyObject *args, PyObject *kwdict)
 					hash = attr;
 					attr = NULL;
 				} else {
-#if PY_MAJOR_VERSION >= 3
 					PyUnicode_InternInPlace(&attr);
-#else
-					PyString_InternInPlace(&attr);
-#endif
 
 					if (add_to_attrs(attrs, key, attr,
 					    concat) == -1) {
@@ -522,13 +482,8 @@ fromstr(PyObject *self, PyObject *args, PyObject *kwdict)
 				prevstate = state;
 				state = WS;
 				Py_XDECREF(attr);
-#if PY_MAJOR_VERSION >= 3
 				attr = PyUnicode_FromStringAndSize(&str[vs],
 				    i - vs);
-#else
-				attr = PyString_FromStringAndSize(&str[vs],
-				    i - vs);
-#endif
 				if (strncmp(keystr, "hash=", 5) == 0) {
 					const char *as = PyUnicode_AsUTF8(attr);
 					if (hashstr && strcmp(as, hashstr)) {
@@ -539,11 +494,7 @@ fromstr(PyObject *self, PyObject *args, PyObject *kwdict)
 					hash = attr;
 					attr = NULL;
 				} else {
-#if PY_MAJOR_VERSION >= 3
 					PyUnicode_InternInPlace(&attr);
-#else
-					PyString_InternInPlace(&attr);
-#endif
 					if (add_to_attrs(attrs, key, attr,
 					    false) == -1) {
 						CLEANUP_REFS;
@@ -581,11 +532,7 @@ fromstr(PyObject *self, PyObject *args, PyObject *kwdict)
 	 */
 	if (state == UQVAL) {
 		Py_XDECREF(attr);
-#if PY_MAJOR_VERSION >= 3
 		attr = PyUnicode_FromStringAndSize(&str[vs], i - vs);
-#else
-		attr = PyString_FromStringAndSize(&str[vs], i - vs);
-#endif
 		if (strncmp(keystr, "hash=", 5) == 0) {
 			const char *as = PyUnicode_AsUTF8(attr);
 			if (hashstr && strcmp(as, hashstr)) {
@@ -596,11 +543,7 @@ fromstr(PyObject *self, PyObject *args, PyObject *kwdict)
 			hash = attr;
 			attr = NULL;
 		} else {
-#if PY_MAJOR_VERSION >= 3
 			PyUnicode_InternInPlace(&attr);
-#else
-			PyString_InternInPlace(&attr);
-#endif
 			if (add_to_attrs(attrs, key, attr, false) == -1) {
 				CLEANUP_REFS;
 				return (NULL);
@@ -665,7 +608,6 @@ static PyMethodDef methods[] = {
 	{ NULL, NULL, 0, NULL }
 };
 
-#if PY_MAJOR_VERSION >= 3
 static struct PyModuleDef actionmodule = {
 	PyModuleDef_HEAD_INIT,
 	"_action",
@@ -673,7 +615,6 @@ static struct PyModuleDef actionmodule = {
 	-1,
 	methods
 };
-#endif
 
 static PyObject *
 moduleinit(void)
@@ -684,17 +625,8 @@ moduleinit(void)
 	PyObject *sys_modules = NULL;
 	PyObject *m;
 
-#if PY_MAJOR_VERSION >= 3
 	if ((m = PyModule_Create(&actionmodule)) == NULL)
 		return (NULL);
-#else
-	/*
-	 * Note that module initialization functions are void and may not return
-	 * a value.  However, they should set an exception if appropriate.
-	 */
-	if (Py_InitModule("_actions", methods) == NULL)
-		return (NULL);
-#endif
 
 	/*
 	 * We need to retrieve the MalformedActionError object from pkg.actions.
@@ -713,7 +645,7 @@ moduleinit(void)
 	if ((pkg_actions = PyDict_GetItemString(sys_modules, "pkg.actions"))
 	    == NULL) {
 		/* No exception is set */
-		PyErr_SetString(PyExc_KeyError, "pkg.actions");
+		PyErr_SetString(PyExc_KeyError, "_action.pkg.actions");
 		Py_DECREF(sys_modules);
 		return (NULL);
 	}
@@ -779,16 +711,8 @@ moduleinit(void)
 	return (m);
 }
 
-#if PY_MAJOR_VERSION >= 3
 PyMODINIT_FUNC
 PyInit__actions(void)
 {
 	return (moduleinit());
 }
-#else
-PyMODINIT_FUNC
-init_actions(void)
-{
-	moduleinit();
-}
-#endif
