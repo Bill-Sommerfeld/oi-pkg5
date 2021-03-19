@@ -21,8 +21,7 @@
 #
 # Copyright (c) 2008, 2026, Oracle and/or its affiliates. All rights reserved.
 # Copyright 2020 OmniOS Community Edition (OmniOSce) Association.
-
-from __future__ import print_function
+# Copyright (c) 2008, 2021, Oracle and/or its affiliates.
 
 import codecs
 import datetime
@@ -1818,8 +1817,8 @@ class _RepoStore(object):
                                 fpath = self.cache_store.lookup(h)
                                 if fpath is not None:
                                         portable.remove(fpath)
-                                        progtrack.job_add_progress(
-                                            progtrack.JOB_REPO_RM_FILES)
+                                progtrack.job_add_progress(
+                                        progtrack.JOB_REPO_RM_FILES)
                         progtrack.job_done(progtrack.JOB_REPO_RM_FILES)
 
                         # Finally, tidy up repository structure by discarding
