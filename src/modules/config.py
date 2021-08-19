@@ -1621,10 +1621,11 @@ class FileConfig(Config):
                 fn = None
                 try:
                         dirname = os.path.dirname(self._target)
-                        fd, fn = tempfile.mkstemp(dir=dirname)
 
+                        fd = None
                         st = None
                         try:
+                                fd, fn = tempfile.mkstemp(dir=dirname)
                                 st = os.stat(self._target)
                         except OSError as e:
                                 if e.errno != errno.ENOENT:
