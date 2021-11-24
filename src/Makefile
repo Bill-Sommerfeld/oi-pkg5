@@ -28,6 +28,7 @@
 include Makefile.com
 
 PYTESTS = $(PYTHON_VERSIONS:%=runtest/%)
+TESTRESULTS = $(PYTHON_VERSIONS:%=testresults/%)
 
 all := TARGET = all
 build := TARGET = build
@@ -58,7 +59,7 @@ packages: install
 		PATH=$$(hg root 2>/dev/null || git rev-parse --show-toplevel)/proto/root_$$(uname -p)/usr/bin:$$PATH \
 		PYTHONPATH=$$(hg root 2>/dev/null || git rev-parse --show-toplevel)/proto/root_$$(uname -p)/usr/lib/python3.9/vendor-packages
 
-test: install .WAIT $(PYTESTS)
+test: install .WAIT $(PYTESTS) $(TESTRESULTS)
 
 $(SUBDIRS): FRC
 	@cd $@; pwd; $(MAKE) $(TARGET) CC=$(CC)
@@ -69,6 +70,11 @@ $(PYTHON_VERSIONS): FRC
 $(PYTESTS): FRC
 	-pfexec python$(@F) tests/run.py -j $(JOBS)
 	-pfexec cp tests/failures.3 tests/failures.3.$(@F)
+
+$(TESTRESULTS): $(PYTESTS)
+	@echo
+	@echo ">>> Test results for Python $(@F)"
+	@cat tests/failures.3.$(@F)
 
 FRC:
 
