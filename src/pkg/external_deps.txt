@@ -38,7 +38,7 @@
     pkg:/system/library
     pkg:/system/library/bhyve
     pkg:/system/library/dbus
-    pkg:/system/library/gcc-4-runtime
+    pkg:/system/library/gcc-runtime
     pkg:/system/library/math
     pkg:/system/library/python/libbe-39
     pkg:/system/library/security/crypto
@@ -50,6 +50,9 @@
     pkg:/text/gnu-grep
     pkg:/text/locale
     pkg:/text/tidy
+    pkg:/web/ca-bundle
     pkg:/web/server/apache-24
     pkg:/web/server/apache-24/module/apache-wsgi-39
     pkg:/web/wget
+    pkg:/web/curl
+

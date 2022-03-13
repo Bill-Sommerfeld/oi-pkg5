@@ -27,6 +27,8 @@
 
 include Makefile.com
 
+JOBS = 8
+
 PYTESTS = $(PYTHON_VERSIONS:%=runtest/%)
 TESTRESULTS = $(PYTHON_VERSIONS:%=testresults/%)
 
@@ -38,15 +40,13 @@ clobber := TARGET = clobber
 packages := TARGET = install
 test := TARGET = test
 
-JOBS = 8
-
 SUBDIRS=brand zoneproxy util/mkcert
 
 all: $(SUBDIRS) .WAIT build
 
 build: $(PYTHON_VERSIONS)
 
-install: $(SUBDIRS) .WAIT $(PYTHON_VERSIONS)
+install: $(SUBDIRS) .WAIT $(PYTHON_VERSIONS) $(PYMODULES)
 
 clean: $(SUBDIRS) $(PYTHON_VERSIONS)
 	@cd pkg; pwd; make clean
@@ -67,14 +67,18 @@ $(SUBDIRS): FRC
 $(PYTHON_VERSIONS): FRC
 	CC=$(CC) python$@ setup.py $(TARGET)
 
-$(PYTESTS): FRC
-	-pfexec python$(@F) tests/run.py -j $(JOBS)
-	-pfexec cp tests/failures.3 tests/failures.3.$(@F)
+$(PYMODULES): $(PYVERSIONS)
+	../tools/installmodules $(CODE_WS) $(TARGET) $(@F) $(ROOTPKGLIB) $(ROOT)
+
+$(PYTESTS): $(PYMODULES)
+	-pfexec python$(@F) tests/run.py -t -j $(JOBS)
+	-pfexec cp tests/failures.3 tests/failures.$(@F)
+	-pfexec cp tests/timing_info.txt tests/timing_info.$(@F)
 
 $(TESTRESULTS): $(PYTESTS)
 	@echo
 	@echo ">>> Test results for Python $(@F)"
-	@cat tests/failures.3.$(@F)
+	@cat tests/failures.$(@F)
 
 FRC:
 

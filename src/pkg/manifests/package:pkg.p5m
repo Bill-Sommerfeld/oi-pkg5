@@ -29,10 +29,21 @@
 #
 <transform file path=usr/bin/ -> set pkg.depend.bypass-generate .*six.*>
 <transform file path=.*\.py$ -> add pkg.depend.bypass-generate .*six.*>
+# pkgdepend doesn't understand the relative import syntax "from .x import y",
+# so we have to bypass generating dependencies on those files.
+<transform file path=$(PYDIRVP)/pkg/actions -> \
+    set pkg.depend.bypass-generate .*>
+<transform file path=$(PYDIRVP)/pkg/portable -> \
+    set pkg.depend.bypass-generate .*>
+<transform file path=$(PYDIRVP)/pkg/client/linkedimage/(?:system|zone).py -> \
+    set pkg.depend.bypass-generate .*>
+#
 set name=pkg.fmri value=pkg:/package/pkg@$(PKGVERS)
 set name=pkg.summary value="Image Packaging System"
 set name=pkg.description \
     value="The Image Packaging System (IPS), or pkg(5), is the software delivery system used on OpenIndiana.  This package contains the core command-line components and pkg.depotd server."
+set name=pkg.depend.runpath \
+    value=/usr/lib/pkg/python$(PYVERS):$PKGDEPEND_RUNPATH
 set name=info.classification \
     value=org.opensolaris.category.2008:System/Packaging
 set name=variant.arch value=$(ARCH)
@@ -164,8 +175,6 @@ file path=$(PYDIRVP)/pkg/manifest.py
 file path=$(PYDIRVP)/pkg/mediator.py
 file path=$(PYDIRVP)/pkg/misc.py
 file path=$(PYDIRVP)/pkg/mogrify.py
-dir  path=$(PYDIRVP)/pkg/no_site_packages
-file path=$(PYDIRVP)/pkg/no_site_packages/__init__.py
 file path=$(PYDIRVP)/pkg/nrlock.py
 file path=$(PYDIRVP)/pkg/p5i.py
 file path=$(PYDIRVP)/pkg/p5p.py
@@ -205,6 +214,8 @@ file path=$(PYDIRVP)/pkg/server/query_parser.py
 file path=$(PYDIRVP)/pkg/server/repository.py
 file path=$(PYDIRVP)/pkg/server/transaction.py
 file path=$(PYDIRVP)/pkg/sha512_t.py
+dir  path=$(PYDIRVP)/pkg/site_paths
+file path=$(PYDIRVP)/pkg/site_paths/__init__.py
 file path=$(PYDIRVP)/pkg/smf.py
 file path=$(PYDIRVP)/pkg/solver.cpython-39.so
 file path=$(PYDIRVP)/pkg/sysattr.py
@@ -251,6 +262,7 @@ file path=usr/bin/pkgsend
 file path=usr/bin/pkgsign
 file path=usr/bin/pkgsurf
 dir  path=usr/lib
+dir  path=usr/lib/pkg
 file path=usr/lib/pkg.depotd mode=0755 pkg.depend.bypass-generate=.*six.*
 dir  path=usr/share
 dir  path=usr/share/lib

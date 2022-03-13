@@ -60,7 +60,7 @@ PUBLISHALL        = $(POUND_SIGN)
 MANIFESTS.cmd     = \
 	cd manifests; \
 	buildnum=$(BUILDID); \
-	if ! m=$$($(PKGMOGRIFY) -O /dev/null *.p5m ../transforms/nopublish); then \
+	if ! m=$$($(PKGMOGRIFY) -I ../generated -O /dev/null *.p5m ../transforms/nopublish); then \
 		echo "ERROR: pkgmogrify failed while computing MANIFESTS." >&2; \
 		echo "       Expected tool at $(PKGROOT)/usr/bin/pkgmogrify" >&2; \
 		echo "       Is the proto area built? Run 'make install' in src/ first." >&2; \
@@ -76,13 +76,22 @@ ALL_MANIFESTS:sh  = \
 	exit 0
 $(PUBLISHALL)MANIFESTS      = $(ALL_MANIFESTS)
 
+PYTHON3           = python$(PYVER)
+PYDEDOT.cmd       = echo $(PYVER) | tr -d .
+PYPKGVERS         = -$(PYDEDOT.cmd:sh)
+PYDIR             = usr/lib/$(PYTHON3)
+PYDIRVP           = $(PYDIR)/vendor-packages
+PYSHLIB		  = usr/lib/pkg/$(PYTHON3)
+
 # PKGCMDENV needs to specify the interpreter explicitly since the shebang
 # lines include -Es which suppresses the use of non-default environments.
 PYDIR		  = $(PYTHON_ROOT)
 PYDIRVP		  = $(PYDIR)/vendor-packages
 PKGCMDENV         = \
 	PATH=$(PKGROOT)/usr/bin:/usr/sbin:/usr/bin \
-	PYTHONPATH=$(PKGROOT)/$(PYDIRVP) $(PYTHON) $(PKGROOT)/usr/bin/
+	PYTHONPATH=$(PKGROOT)/$(PYSHLIB):$(PKGROOT)/$(PYDIRVP) \
+	    $(PYTHON3) -s $(PKGROOT)/usr/bin
+
 PKG               = $(PKGCMDENV)/pkg
 PKGDEPEND         = $(PKGCMDENV)/pkgdepend
 PKGDIFF           = $(PKGCMDENV)/pkgdiff
@@ -164,7 +173,9 @@ $(PKGDEST)/repo:
 # The main mogrification rule
 $(PDIR)/%.mog: manifests/%.p5m $(PM_TRANSFORMS:%=transforms/%) $(PDIR) \
 	$(PM_TRANSFORMS:%=transforms/%)
-	$(PKGMOGRIFY) $(PKGMOG_DEFINES) -I transforms -O $@ $< $(PM_TRANSFORMS)
+	$(PKGMOGRIFY) $(PKGMOG_DEFINES) \
+	-I generated -I transforms \
+	-O $@ $< $(PM_TRANSFORMS)
 
 # The main dependency generation rule
 $(PDIR)/%.dep: $(PDIR)/%.mog

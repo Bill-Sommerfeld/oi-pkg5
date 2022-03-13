@@ -11,8 +11,21 @@
 
 # Copyright 2022, Richard Lowe.
 
-CC = /usr/gcc/13/bin/gcc
-CFLAGS = -m64 -Wall
+CODE_WS:sh = git rev-parse --show-toplevel
+MACH:sh = uname -p
+PROTO = $(CODE_WS)/proto
+
+ROOT = $(PROTO)/root_$(MACH)
+ROOTETC = $(ROOT)/etc
+ROOTETCZONES = $(ROOTETC)/zones
+ROOTETCBRAND = $(ROOTETC)/brand
+ROOTUSRLIB = $(ROOT)/usr/lib
+ROOTBRAND = $(ROOTUSRLIB)/brand
+ROOTPKGLIB = $(ROOTUSRLIB)/pkg
+
+CC = /usr/bin/gcc-14
+CFLAGS = -m64 -Wall -Werror -Wextra -gdwarf-2 -gstrict-dwarf \
+	-fno-aggressive-loop-optimizations
 CPPFLAGS = -D_REENTRANT -D_POSIX_PTHREAD_SEMANTICS
 
 # The version of python used by the scripts, and the 'primary' version in
@@ -21,6 +34,17 @@ PYTHON_VERSION = 3.9
 
 # The full set of versions for which modules are delivered
 PYTHON_VERSIONS = 3.9
+
+SHELL= /usr/bin/ksh93
+INSTALL = /usr/sbin/install
+CTFCONVERT = /opt/onbld/bin/i386/ctfconvert
+STRIP = /usr/bin/strip
+
+CTFCONVERT_BIN = $(CTFCONVERT) -l pkg5
+POST_PROCESS = $(CTFCONVERT_BIN) $@; $(STRIP) -x $@
+
+PRE_HASH=	pre\#
+HASH=		$(PRE_HASH:pre\%=%)
 
 PEP8 = /usr/bin/pep8-$(PYTHON_VERSION)
 PYTHON = /usr/bin/python$(PYTHON_VERSION)
