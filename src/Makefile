@@ -42,11 +42,11 @@ test := TARGET = test
 
 SUBDIRS=brand zoneproxy util/mkcert
 
-all: $(SUBDIRS) .WAIT build
+all: build $(SUBDIRS)
 
 build: $(PYTHON_VERSIONS)
 
-install: $(SUBDIRS) .WAIT $(PYTHON_VERSIONS) $(PYMODULES)
+install: $(PYVERSIONS) .WAIT $(PYMODULES) .WAIT $(SUBDIRS)
 
 clean: $(SUBDIRS) $(PYTHON_VERSIONS)
 	@cd pkg; pwd; make clean
@@ -67,8 +67,9 @@ $(SUBDIRS): FRC
 $(PYTHON_VERSIONS): FRC
 	CC=$(CC) python$@ setup.py $(TARGET)
 
-$(PYMODULES): $(PYVERSIONS)
-	../tools/installmodules $(CODE_WS) $(TARGET) $(@F) $(ROOTPKGLIB) $(ROOT)
+$(PYMODULES): FRC
+	../tools/installmodules $(CODE_WS) $(ROOT) $(@F) \
+	    $(TARGET) $(ROOTPKGLIB) core requirements.txt
 
 $(PYTESTS): $(PYMODULES)
 	-pfexec python$(@F) tests/run.py -t -j $(JOBS)
