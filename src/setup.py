@@ -62,6 +62,7 @@ import distutils.util as util
 import distutils.ccompiler
 
 osname = platform.uname()[0].lower()
+osname = 'sunos' if osname == 'sunos5' else osname
 ostype = arch = 'unknown'
 if osname == 'sunos':
         arch = platform.processor()
