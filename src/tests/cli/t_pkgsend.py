@@ -1030,8 +1030,7 @@ file 6a1ae3def902f5612a43f0c0836fe05bc4f237cf chash=be9c91959ec782acb0f081bf4bf1
         def test_15_test_no_catalog_option(self):
                 """Verify that --no-catalog works as expected.  Also exercise
                 --fmri-in-manifest"""
-                pkg_manifest = \
-"""set name=pkg.fmri value=foo@0.5.11,5.11-0.129
+                pkg_manifest = """set name=pkg.fmri value=foo@0.5.11,5.11-0.129
 dir path=foo mode=0755 owner=root group=bin
 dir path=foo/bar mode=0755 owner=root group=bin
 """

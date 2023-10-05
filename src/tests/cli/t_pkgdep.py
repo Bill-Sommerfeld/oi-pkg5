@@ -582,8 +582,7 @@ file NOHASH group=bin mode=0644 owner=root path=usr/bin/pkg \
 """
 
         # The #! line has lots of spaces to test for bug 14632.
-        pyver_python_text = "#!                  /usr/bin/python{0}     -S  " + \
-"""
+        pyver_python_text = "#!                  /usr/bin/python{0}     -S  " + """
 import pkg.indexer as indexer
 import pkg.search_storage as ss
 import os.path

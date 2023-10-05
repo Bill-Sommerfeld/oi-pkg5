@@ -2655,8 +2655,7 @@ dir group=sys mode=0755 owner=root path=etc
 """
 
         expected_failures["no-ancestor-legacy.mf"] = ["pkglint.action003.2"]
-        lint_mf["no-ancestor-legacy.mf"] = \
-"""
+        lint_mf["no-ancestor-legacy.mf"] = """
 #
 # We deliver a legacy action, but declare a package in the legacy action pkg=
 # field from the ref repo which doesn't depend on us.  Only one failure,

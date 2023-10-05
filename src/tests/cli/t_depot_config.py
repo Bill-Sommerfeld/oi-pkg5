@@ -106,8 +106,7 @@ class _Apache(object):
 
         misc_files = ["tmp/sample", "tmp/updated", "tmp/another", "tmp/new"]
 
-        _svcs_template = \
-"""#!/usr/bin/ksh93
+        _svcs_template = """#!/usr/bin/ksh93
 #
 # This script produces false svcs(1) output, using
 # a list of space separated strings, with each string
@@ -149,8 +148,7 @@ for service in $SERVICE_STATUS ; do
 done
 """
 
-        _svcprop_template = \
-"""#!/usr/bin/ksh93
+        _svcprop_template = """#!/usr/bin/ksh93
 #
 # This script produces false svcprop(1) output, using
 # a list of space separated strings, with each string
@@ -210,8 +208,7 @@ esac
         # that we will use to reference our pkg5 depot-config.conf file. We leave
         # an Alias pointing to /server-status to make this server distinctive
         # for this test case.
-        _default_httpd_conf = \
-"""ServerRoot "/usr/apache2/2.4"
+        _default_httpd_conf = """ServerRoot "/usr/apache2/2.4"
 PidFile "{runtime_dir}/default_httpd.pid"
 Listen {port}
 LoadModule access_compat_module libexec/mod_access_compat.so

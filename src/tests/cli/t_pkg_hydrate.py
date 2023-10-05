@@ -148,8 +148,7 @@ class TestPkgHydrate(pkg5unittest.ManyDepotTestCase):
                 # all publishers.
                 self.pkg("dehydrate", exit=4)
                 self.pkg("property dehydrated")
-                expected = \
-"""PROPERTY   VALUE\ndehydrated []\n"""
+                expected = """PROPERTY   VALUE\ndehydrated []\n"""
                 self.assertEqual(expected, self.output)
                 self.pkg("dehydrate -p test1", exit=4)
                 self.pkg("rehydrate", exit=4)
@@ -201,8 +200,7 @@ class TestPkgHydrate(pkg5unittest.ManyDepotTestCase):
                 self.pkg("set-publisher -g " + self.rurl1 + " test1")
                 self.pkg("dehydrate -vvv -p test1")
                 self.pkg("property dehydrated")
-                expected = \
-"""PROPERTY   VALUE\ndehydrated ['test1']\n"""
+                expected = """PROPERTY   VALUE\ndehydrated ['test1']\n"""
                 self.assertEqual(expected, self.output)
                 # Verify dehydrate would not touch unpackaged data.
                 self.files_are_all_there(some_dirs + some_files)
@@ -217,8 +215,7 @@ class TestPkgHydrate(pkg5unittest.ManyDepotTestCase):
                 # Dehydrate do nothing on dehydrated publishers.
                 self.pkg("dehydrate -vvv -p test1", exit=4)
                 self.pkg("property dehydrated")
-                expected = \
-"""PROPERTY   VALUE\ndehydrated ['test1']\n"""
+                expected = """PROPERTY   VALUE\ndehydrated ['test1']\n"""
                 self.assertEqual(expected, self.output)
   
                 # Verify that rehydrate fails gracefully,
@@ -239,8 +236,7 @@ class TestPkgHydrate(pkg5unittest.ManyDepotTestCase):
                 # The dehydrated property will not be removed if the publisher
                 # is deleted.
                 self.pkg("property dehydrated")
-                expected = \
-"""PROPERTY   VALUE\ndehydrated ['test1']\n"""
+                expected = """PROPERTY   VALUE\ndehydrated ['test1']\n"""
                 self.assertEqual(expected, self.output)
                 # rehydrate will default to do nothing;
                 self.pkg("rehydrate", exit=4)
@@ -279,8 +275,7 @@ class TestPkgHydrate(pkg5unittest.ManyDepotTestCase):
                 self.pkg("set-publisher -g " + self.rurl2 + " test2")
                 self.pkg("dehydrate -vvv")
                 self.pkg("property dehydrated")
-                expected = \
-"""PROPERTY   VALUE\ndehydrated ['test1', 'test2']\n"""
+                expected = """PROPERTY   VALUE\ndehydrated ['test1', 'test2']\n"""
                 self.assertEqual(expected, self.output)
                 self.pkg("rehydrate -vvv")
                 self.pkg("verify")
@@ -341,38 +336,32 @@ class TestPkgHydrate(pkg5unittest.ManyDepotTestCase):
                 self.pkg("install mnt")
                 self.pkg("dehydrate -p test1 -p test3")
                 self.pkg("property dehydrated")
-                expected = \
-"""PROPERTY   VALUE\ndehydrated ['test1', 'test3']\n"""
+                expected = """PROPERTY   VALUE\ndehydrated ['test1', 'test3']\n"""
                 self.assertEqual(expected, self.output)
 
                 self.pkg("dehydrate -p test1 -p test2 -p test3")
                 self.pkg("property dehydrated")
-                expected = \
-"""PROPERTY   VALUE\ndehydrated ['test1', 'test2', 'test3']\n"""
+                expected = """PROPERTY   VALUE\ndehydrated ['test1', 'test2', 'test3']\n"""
                 self.assertEqual(expected, self.output)
                 self.pkg("rehydrate -p test3")
                 self.pkg("property dehydrated")
-                expected = \
-"""PROPERTY   VALUE\ndehydrated ['test1', 'test2']\n"""
+                expected = """PROPERTY   VALUE\ndehydrated ['test1', 'test2']\n"""
                 self.assertEqual(expected, self.output)
                 self.pkg("rehydrate")
                 # The dehydrated proerty should has no value after
                 # fully rehydrate.
                 self.pkg("property dehydrated")
-                expected = \
-"""PROPERTY   VALUE\ndehydrated []\n"""
+                expected = """PROPERTY   VALUE\ndehydrated []\n"""
                 self.assertEqual(expected, self.output)
                 self.pkg("verify")
 
                 self.pkg("dehydrate")
                 self.pkg("property dehydrated")
-                expected = \
-"""PROPERTY   VALUE\ndehydrated ['test1', 'test2', 'test3']\n"""
+                expected = """PROPERTY   VALUE\ndehydrated ['test1', 'test2', 'test3']\n"""
                 self.assertEqual(expected, self.output)
                 self.pkg("rehydrate")
                 self.pkg("property dehydrated")
-                expected = \
-"""PROPERTY   VALUE\ndehydrated []\n"""
+                expected = """PROPERTY   VALUE\ndehydrated []\n"""
                 self.assertEqual(expected, self.output)
                 self.pkg("verify")
 
@@ -413,8 +402,7 @@ class TestPkgHydrate(pkg5unittest.ManyDepotTestCase):
                 self.pkg("install dev@1.0")
                 self.pkg("dehydrate")
                 self.pkg("property dehydrated")
-                expected = \
-"""PROPERTY   VALUE\ndehydrated ['test1']\n"""
+                expected = """PROPERTY   VALUE\ndehydrated ['test1']\n"""
                 self.assertEqual(expected, self.output)
                 # Verify that a package from a dehydrated publisher will be
                 # installed dehydrated on the image.
@@ -422,8 +410,7 @@ class TestPkgHydrate(pkg5unittest.ManyDepotTestCase):
                 self.file_doesnt_exist("dev/cfg/foo")
                 self.file_doesnt_exist("dev/cfg/foo.hlink")
                 self.pkg("property dehydrated")
-                expected = \
-"""PROPERTY   VALUE\ndehydrated ['test1']\n"""
+                expected = """PROPERTY   VALUE\ndehydrated ['test1']\n"""
                 self.assertEqual(expected, self.output)
                 self.pkg("dehydrate", exit=4)
                 self.pkg("rehydrate")
@@ -450,8 +437,7 @@ class TestPkgHydrate(pkg5unittest.ManyDepotTestCase):
                 self.file_exists("mnt/mm")
                 self.file_exists("mnt/nn")
                 self.pkg("property dehydrated")
-                expected = \
-"""PROPERTY   VALUE\ndehydrated ['test1']\n"""
+                expected = """PROPERTY   VALUE\ndehydrated ['test1']\n"""
                 self.assertEqual(expected, self.output)
                 self.pkg("rehydrate")
                 self.pkg("verify")
@@ -513,8 +499,7 @@ class TestPkgHydrate(pkg5unittest.ManyDepotTestCase):
                 self.pkg("dehydrate", exit=4)
                 self.pkg("rehydrate", exit=4)
                 self.pkg("property dehydrated")
-                expected = \
-"""PROPERTY   VALUE\ndehydrated ['test1']\n"""
+                expected = """PROPERTY   VALUE\ndehydrated ['test1']\n"""
                 self.assertEqual(expected, self.output)
                 self.pkg("verify")
 
@@ -526,14 +511,12 @@ class TestPkgHydrate(pkg5unittest.ManyDepotTestCase):
                 self.pkg("dehydrate -p test1")
                 self.pkg("uninstall dev")
                 self.pkg("property dehydrated")
-                expected = \
-"""PROPERTY   VALUE\ndehydrated ['test1']\n"""
+                expected = """PROPERTY   VALUE\ndehydrated ['test1']\n"""
                 self.assertEqual(expected, self.output)
                 self.pkg("dehydrate -p test1", exit=4)
                 self.pkg("rehydrate")
                 self.pkg("property dehydrated")
-                expected = \
-"""PROPERTY   VALUE\ndehydrated []\n"""
+                expected = """PROPERTY   VALUE\ndehydrated []\n"""
                 self.assertEqual(expected, self.output)
                 self.pkg("verify")
  

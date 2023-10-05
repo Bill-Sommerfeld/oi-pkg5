@@ -5745,6 +5745,8 @@ orig_cwd = None
 #
 #
 
+# fmt: off
+
 opts_mapping = {
     "backup_be_name" :    ("",  "backup-be-name"),
     "be_name" :           ("",  "be-name"),
@@ -5980,6 +5982,8 @@ valid_opt_values = {
     "output_format":        ["default", "tsv", "json", "json-formatted"]
 }
 
+# fmt: on
+
 # These tables are an addendum to the pkg_op_opts/opts_* lists in
 # modules/client/options.py. They contain all the options for functions which
 # are not represented in options.py but go through common option processing.
@@ -5994,17 +5998,23 @@ def opts_cb_remote(op, api_inst, opts, opts_new):
         global_settings.client_output_progfd = opts_new["progfd"]
         del opts_new["progfd"]
 
+# fmt: off
+
 opts_remote = [
     opts_cb_remote,
     ("ctlfd",                None),
     ("progfd",               None),
 ]
 
+# fmt: on
+
 def opts_cb_varcet(op, api_inst, opts, opts_new):
         if opts_new["list_all_items"] and opts_new["list_installed"]:
                 raise api_errors.InvalidOptionError(
                     api_errors.InvalidOptionError.INCOMPAT,
                     ["list_all_items", "list_installed"])
+
+# fmt: off
 
 opts_list_varcet = \
     options.opts_table_no_headers + \
@@ -6051,6 +6061,7 @@ cmd_opts = {
     "variant"           : opts_list_variant,
 }
 
+# fmt: on
 
 def main_func():
         global_settings.client_name = PKG_CLIENT_NAME

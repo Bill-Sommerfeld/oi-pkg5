@@ -242,8 +242,7 @@ class Foo(object):
             ["svc:/application/pkg5test/delivered-many:nodeps"]
 
         smf_manifest_text = {}
-        smf_manifest_text["service_single"] = \
-"""<?xml version="1.0"?>
+        smf_manifest_text["service_single"] = """<?xml version="1.0"?>
 <!DOCTYPE service_bundle SYSTEM "/usr/share/lib/xml/dtd/service_bundle.dtd.1">
 <service_bundle type='manifest' name='service-default'>
 
@@ -310,8 +309,7 @@ class Foo(object):
             ["svc:/application/pkg5test/delivered-many:nodeps",
             "svc:/application/pkg5test/delivered-many:nodeps2"]
 
-        smf_manifest_text["service_single_specific"] = \
-"""<?xml version="1.0"?>
+        smf_manifest_text["service_single_specific"] = """<?xml version="1.0"?>
 <!DOCTYPE service_bundle SYSTEM "/usr/share/lib/xml/dtd/service_bundle.dtd.1">
 <service_bundle type='manifest' name='service-default'>
 
@@ -382,8 +380,7 @@ class Foo(object):
         smf_known_deps["svc:/application/pkg5test/service-general:default"] = \
             ["svc:/application/pkg5test/delivered-many"]
 
-        smf_manifest_text["service_general"] = \
-"""<?xml version="1.0"?>
+        smf_manifest_text["service_general"] = """<?xml version="1.0"?>
 <!DOCTYPE service_bundle SYSTEM "/usr/share/lib/xml/dtd/service_bundle.dtd.1">
 <service_bundle type='manifest' name='service-general'>
 
@@ -455,8 +452,7 @@ class Foo(object):
         smf_known_deps["svc:/application/pkg5test/service-many:two"] = \
             ["svc:/application/pkg5test/foreign-many"]
 
-        smf_manifest_text["service_many"] = \
-"""<?xml version="1.0"?>
+        smf_manifest_text["service_many"] = """<?xml version="1.0"?>
 <!DOCTYPE service_bundle SYSTEM "/usr/share/lib/xml/dtd/service_bundle.dtd.1">
 <service_bundle type='manifest' name='pkg5test-many-instances'>
 
@@ -545,8 +541,7 @@ class Foo(object):
             "svc:/application/pkg5test/unknown-service",
             "svc:/application/pkg5test/another-unknown:default"]
 
-        smf_manifest_text["service_unknown"] = \
-"""<?xml version="1.0"?>
+        smf_manifest_text["service_unknown"] = """<?xml version="1.0"?>
 <!DOCTYPE service_bundle SYSTEM "/usr/share/lib/xml/dtd/service_bundle.dtd.1">
 <service_bundle type='manifest' name='service-unknown'>
 
@@ -632,8 +627,7 @@ class Foo(object):
         smf_known_deps["svc:/application/pkg5test/delivered-many:nodeps"] = []
         smf_known_deps["svc:/application/pkg5test/delivered-many:nodeps1"] = []
 
-        smf_manifest_text["delivered_many_nodeps"] = \
-"""<?xml version="1.0"?>
+        smf_manifest_text["delivered_many_nodeps"] = """<?xml version="1.0"?>
 <!DOCTYPE service_bundle SYSTEM "/usr/share/lib/xml/dtd/service_bundle.dtd.1">
 <service_bundle type='manifest' name='default-service-many'>
 <!-- we deliver
@@ -682,8 +676,7 @@ None of these services or instances declare any dependencies.
         smf_known_deps["svc:/application/pkg5test/delivered-many:nodeps2"] = []
         smf_known_deps["svc:/application/pkg5test/delivered-many:nodeps3"] = []
 
-        smf_manifest_text["delivered_many_nodeps_alt"] = \
-"""<?xml version="1.0"?>
+        smf_manifest_text["delivered_many_nodeps_alt"] = """<?xml version="1.0"?>
 <!DOCTYPE service_bundle SYSTEM "/usr/share/lib/xml/dtd/service_bundle.dtd.1">
 <service_bundle type='manifest' name='default-service-many'>
 <!-- we deliver alternative instances of the "delivered-many" service.
@@ -735,8 +728,7 @@ None of these services or instances declare any dependencies.
         smf_known_deps["svc:/application/pkg5test/foreign-single"] = []
         smf_known_deps["svc:/application/pkg5test/foreign-single:nodeps"] = []
 
-        smf_manifest_text["foreign_single_nodeps"] = \
-"""<?xml version="1.0"?>
+        smf_manifest_text["foreign_single_nodeps"] = """<?xml version="1.0"?>
 <!DOCTYPE service_bundle SYSTEM "/usr/share/lib/xml/dtd/service_bundle.dtd.1">
 <service_bundle type='manifest' name='SUNWcsr:cron'>
 
@@ -791,8 +783,7 @@ None of these services or instances declare any dependencies.
         smf_known_deps["svc:/application/pkg5test/foreign-opt"] = []
         smf_known_deps["svc:/application/pkg5test/foreign-opt:nodeps"] = []
 
-        smf_manifest_text["foreign_many_nodeps"] = \
-"""<?xml version="1.0"?>
+        smf_manifest_text["foreign_many_nodeps"] = """<?xml version="1.0"?>
 <!DOCTYPE service_bundle SYSTEM "/usr/share/lib/xml/dtd/service_bundle.dtd.1">
 <service_bundle type='manifest' name='foreign-many-instances'>
 
@@ -873,8 +864,7 @@ None of these services or instances declare any dependencies.
 </service_bundle>
 """
 
-        smf_manifest_text["broken"] = \
-"""<?xml version="1.0"?>
+        smf_manifest_text["broken"] = """<?xml version="1.0"?>
 <!DOCTYPE service_bundle SYSTEM "/usr/share/lib/xml/dtd/service_bundle.dtd.1">
 <service_bundle type='manifest' name='broken-service'>
 
@@ -907,8 +897,7 @@ None of these services or instances declare any dependencies.
             "svc:/application/pkg5test/deleteservice:default"]
         smf_known_deps["svc:/application/pkg5test/deleteservice"] = []
         smf_known_deps["svc:/application/pkg5test/deleteservice:default"] = []
-        smf_manifest_text["delete"] = \
-"""<?xml version="1.0"?>
+        smf_manifest_text["delete"] = """<?xml version="1.0"?>
 <!DOCTYPE service_bundle SYSTEM "/usr/share/lib/xml/dtd/service_bundle.dtd.1">
 <service_bundle type='manifest' name='delete-service'>
 

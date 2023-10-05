@@ -36,6 +36,8 @@ from pkg.client.imageconfig import DEFAULT_RECURSE, DEFAULT_CONCURRENCY, \
 
 _orig_cwd = None
 
+# fmt: off
+
 # List of available options for common option processing.
 ACCEPT                = "accept"
 ALLOW_RELINK          = "allow_relink"
@@ -134,6 +136,8 @@ OUTPUT_FORMAT         = "output_format"
 DISPLAY_LICENSE       = "display_license"
 INFO_LOCAL            = "info_local"
 INFO_REMOTE           = "info_remote"
+
+# fmt: on
 
 def opts_table_cb_info(op, api_inst, opts, opts_new):
         opts_new[ORIGINS] = set()
@@ -921,6 +925,8 @@ def opts_table_cb_actuators(op, api_inst, opts, opts_new):
 #       {}: json schema.
 #
 
+# fmt: off
+
 opts_table_info = [
     opts_table_cb_info,
     (DISPLAY_LICENSE,    False, [], {"type": "boolean"}),
@@ -1408,6 +1414,8 @@ pkg_op_opts = {
     pkgdefs.PKG_OP_HOTFIX_CLEANUP : [],
     pkgdefs.PKG_OP_VERIFY         : opts_verify
 }
+
+# fmt: on
 
 def get_pkg_opts(op, add_table=None):
         """Get the available options for a particular operation specified by
