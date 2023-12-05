@@ -175,21 +175,21 @@ class TestAsyncRPC(pkg5unittest.Pkg5TestCase):
         ac = AsyncCall()
         ac.start(self.__add, 1, 2, 3)
         if six.PY2:
-            self.assertRaisesRegexp(
+            self.assertRaisesRegex(
                 AsyncCallException, "takes exactly 2 arguments", ac.result
             )
         else:
-            self.assertRaisesRegexp(
+            self.assertRaisesRegex(
                 AsyncCallException, "takes 2 positional arguments", ac.result
             )
         ac = AsyncCall()
         ac.start(self.__add, x=1, y=2, z=3)
-        self.assertRaisesRegexp(
+        self.assertRaisesRegex(
             AsyncCallException, "got an unexpected keyword argument", ac.result
         )
         ac = AsyncCall()
         ac.start(self.__add, y=2, z=3)
-        self.assertRaisesRegexp(
+        self.assertRaisesRegex(
             AsyncCallException, "got an unexpected keyword argument", ac.result
         )
 
@@ -198,7 +198,7 @@ class TestAsyncRPC(pkg5unittest.Pkg5TestCase):
         DebugValues["async_thread_error"] = 1
         ac = AsyncCall()
         ac.start(self.__nop)
-        self.assertRaisesRegexp(
+        self.assertRaisesRegex(
             AsyncCallException, "async_thread_error", ac.result
         )
 
@@ -290,7 +290,7 @@ class TestAsyncRPC(pkg5unittest.Pkg5TestCase):
         self.assertEqual(rv, 3)
 
         # test rpc call with an invalid number of arguments
-        self.assertRaisesRegexp(
+        self.assertRaisesRegex(
             AsyncCallException,
             "Invalid parameters.",
             self.__server_setup_and_call,
@@ -303,7 +303,7 @@ class TestAsyncRPC(pkg5unittest.Pkg5TestCase):
         )
 
         # test rpc call of a non-existant method
-        self.assertRaisesRegexp(
+        self.assertRaisesRegex(
             AsyncCallException,
             "Method foo not supported.",
             self.__server_setup_and_call,
@@ -315,7 +315,7 @@ class TestAsyncRPC(pkg5unittest.Pkg5TestCase):
         # test rpc call of a server function that raises an exception
         # (jsonrpclib-pelix 1.2 and later only return a reference
         # to the server-side error)
-        self.assertRaisesRegexp(
+        self.assertRaisesRegex(
             AsyncCallException,
             r"Server error(: .* Exception: raise_ex\(\)| \(ref: \w+\))",
             self.__server_setup_and_call,
