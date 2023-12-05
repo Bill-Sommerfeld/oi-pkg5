@@ -23,7 +23,7 @@
 ##
 <%!
         import re
-        from six.moves.urllib.parse import urlparse
+        from urllib.parse import urlparse
 %>\
 <%page args="g_vars"/>\
 ## Please note that the opensolaris.org and sun.com themes can not be used
