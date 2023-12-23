@@ -24,11 +24,6 @@
 #
 
 #
-# Don't worry about the "from x.y.z" six imports since pkgdepend has some issues
-# with the python importer. Instead, we force a dependency on the six package.
-#
-<transform file path=usr/bin/ -> set pkg.depend.bypass-generate .*six.*>
-<transform file path=.*\.py$ -> add pkg.depend.bypass-generate .*six.*>
 # pkgdepend doesn't understand the relative import syntax "from .x import y",
 # so we have to bypass generating dependencies on those files.
 <transform file path=$(PYDIRVP)/pkg/actions -> \
