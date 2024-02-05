@@ -21,8 +21,8 @@
 #
 
 #
-# Copyright (c) 2010, 2015, Oracle and/or its affiliates. All rights reserved.
 # Copyright 2024 OmniOS Community Edition (OmniOSce) Association.
+# Copyright (c) 2010, 2024, Oracle and/or its affiliates.
 #
 
 # Some pkg(5) specific lint manifest checks
@@ -631,7 +631,7 @@ class PkgManifestChecker(base.ManifestChecker):
 
         prefix = "org.opensolaris.category.2008:"
 
-        if not prefix in value:
+        if prefix not in value:
             engine.error(
                 _(
                     "info.classification attribute "
