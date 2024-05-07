@@ -40,7 +40,7 @@ clobber := TARGET = clobber
 packages := TARGET = install
 test := TARGET = test
 
-SUBDIRS=brand zoneproxy util/mkcert
+SUBDIRS=brand zoneproxy util/mkcert po
 
 all: build $(SUBDIRS)
 

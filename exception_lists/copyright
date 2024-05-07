@@ -20,7 +20,7 @@
 #
 
 #
-# Copyright (c) 2009, 2021, Oracle and/or its affiliates.
+# Copyright (c) 2009, 2024, Oracle and/or its affiliates.
 #
 
 syntax: glob
@@ -32,3 +32,6 @@ src/tests/baseline.txt
 src/modules/solver/vec.h
 src/modules/solver/solver.*
 doc/*
+src/tests/*.txt
+src/po/LINGUAS
+src/po/POTFILES.*
