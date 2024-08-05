@@ -53,7 +53,6 @@ file path=$(PYDIRVP)/pkg-0.1-py3.9.egg-info/top_level.txt
 file path=$(PYDIRVP)/pkg/__init__.py
 file path=$(PYDIRVP)/pkg/_arch.cpython-39.so
 file path=$(PYDIRVP)/pkg/_misc.cpython-39.so
-file path=$(PYDIRVP)/pkg/_pspawn.cpython-39.so
 file path=$(PYDIRVP)/pkg/_sha512_t.cpython-39.so
 file path=$(PYDIRVP)/pkg/_sysattr.cpython-39.so
 file path=$(PYDIRVP)/pkg/_syscallat.cpython-39.so
@@ -189,7 +188,6 @@ file path=$(PYDIRVP)/pkg/portable/os_unix.py pkg.depend.bypass-generate=.*
 # Python on Solaris doesn't deliver the win32api module.
 file path=$(PYDIRVP)/pkg/portable/os_windows.py pkg.depend.bypass-generate=.*
 file path=$(PYDIRVP)/pkg/portable/util.py
-file path=$(PYDIRVP)/pkg/pspawn.py
 dir  path=$(PYDIRVP)/pkg/publish
 file path=$(PYDIRVP)/pkg/publish/__init__.py
 file path=$(PYDIRVP)/pkg/publish/dependencies.py
