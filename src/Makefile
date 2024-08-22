@@ -39,7 +39,7 @@ clobber := TARGET = clobber
 check := TARGET = check
 packages := TARGET = install
 
-SUBDIRS=brand zoneproxy util/mkcert man po web
+SUBDIRS=brand zoneproxy util/mkcert man po svc web
 
 all: $(SUBDIRS)
 
