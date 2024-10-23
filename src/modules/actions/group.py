@@ -164,10 +164,10 @@ class GroupAction(generic.Action):
         #        (XXX this doesn't chown any files on-disk)
         # else, nothing to do
         if cur_attrs:
-            # ...if the definition existed on-disk
+            # if the action doesn't specify the gid keep the one
+            # already allocated.
             if "gid" not in self.attrs:
-                # ...if the pkg action did not require a gid number
-                self.attrs["gid"] = cur_attrs["gid"]
+                template["gid"] = cur_attrs["gid"]
             elif self.attrs["gid"] != cur_attrs["gid"]:
                 # ...if the pkg action required a gid number and
                 # it differs from on-disk for same group name
@@ -211,6 +211,9 @@ class GroupAction(generic.Action):
             # attempting to validate it in any way.
             if cur_attrs["user-list"]:
                 template["user-list"] = cur_attrs["user-list"]
+
+        if "gid" not in template:
+            template["gid"] = gr.getnextgid()
 
         gr.setvalue(template)
         try:
