@@ -23,7 +23,7 @@
 #
 # Copyright 2025 OmniOS Community Edition (OmniOSce) Association.
 # Copyright 2024 Oxide Computer Company
-# Copyright (c) 2007, 2024, Oracle and/or its affiliates.
+# Copyright (c) 2007, 2025, Oracle and/or its affiliates.
 #
 
 #
@@ -1398,7 +1398,7 @@ def __display_parsable_plan(api_inst, parsable_version, child_images=None):
         for rem, add in plan.get_changes():
             assert rem is not None or add is not None
             if rem is not None and add is not None:
-                # Lists of lists are used here becuase json will
+                # Lists of lists are used here because json will
                 # convert lists of tuples into lists of lists
                 # anyway.
                 if rem.fmri == add.fmri:
@@ -1425,7 +1425,7 @@ def __display_parsable_plan(api_inst, parsable_version, child_images=None):
         emoved, eremoved, einstalled, eupdated = plan.get_editable_changes()
 
         # Lists of lists are used here to ensure a consistent ordering
-        # and because tuples will be convereted to lists anyway; a
+        # and because tuples will be converted to lists anyway; a
         # dictionary would be more logical for the top level entries,
         # but would make testing more difficult and this is a small,
         # known set anyway.
@@ -2522,7 +2522,7 @@ def __api_op(
 
 class RemoteDispatch(object):
     """RPC Server Class which invoked by the PipedRPCServer when a RPC
-    request is recieved."""
+    request is received."""
 
     def __dispatch(self, op, pwargs):
 
@@ -4445,7 +4445,7 @@ def search(api_inst, args):
             page_again = False
             # Indexless search raises a slow search exception. In
             # that case, catch the exception, finish processing the
-            # results, then propogate the error.
+            # results, then propagate the error.
             try:
                 for raw_value in itertools.chain(*searches):
                     if not st:
@@ -4463,7 +4463,7 @@ def search(api_inst, args):
                         bad_res = True
                         continue
                     # This check is necessary since a
-                    # a pacakge search can be specified
+                    # a package search can be specified
                     # using the <> operator.
                     if action_attr and return_type != api.Query.RETURN_ACTIONS:
                         usage(
@@ -7275,7 +7275,7 @@ opts_mapping = {
     # property. In this case, the li_erecurse_none option can be used to
     # suppress recursion if desired.
     # Explicit recursion means we run the same operation in the child as we run
-    # in the parent. Children we do not explicitely recurse into are still
+    # in the parent. Children we do not explicitly recurse into are still
     # getting synced.
     "li_erecurse_all" :    ("r", "recurse"),
     "li_erecurse_none":    ("R", "norecurse"),
@@ -7989,7 +7989,7 @@ to perform the requested operation.  Details follow:\n\n{0}"""
 
         s += _(
             "\n\nDespite the error while indexing, the operation "
-            "has completed successfuly."
+            "has completed successfully."
         )
         error(s)
     except api_errors.ReadOnlyFileSystemException as __e:

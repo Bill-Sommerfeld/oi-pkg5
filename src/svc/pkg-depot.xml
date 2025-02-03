@@ -19,7 +19,7 @@
 
 	CDDL HEADER END
 
-	Copyright (c) 2013, 2014, Oracle and/or its affiliates.  All rights reserved.
+	Copyright (c) 2013, 2025, Oracle and/or its affiliates.
 
 	NOTE:  This service manifest is not editable; its contents will
 	be overwritten by package or patch operations, including
@@ -90,6 +90,7 @@
 			exec='/lib/svc/method/svc-pkg-depot start'
 			timeout_seconds='60'/>
 
+		<!-- basic,net_privaddr are sufficient for 'stop' -->
 		<exec_method
 			type='method'
 			name='stop'
