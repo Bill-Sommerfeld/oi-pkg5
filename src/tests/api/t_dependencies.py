@@ -37,6 +37,8 @@ import sys
 import tempfile
 import unittest
 
+from importlib.machinery import EXTENSION_SUFFIXES
+
 import pkg.catalog as catalog
 import pkg.flavor.base as base
 import pkg.flavor.depthlimitedmf as dlmf
@@ -50,18 +52,13 @@ import pkg.portable as portable
 import pkg.publish.dependencies as dependencies
 import pkg.updatelog as updatelog
 
-# Default python versions. When the default runtime version
-# of python changes then these variables will need to be
-# updated. py_ver_lib is the string associated with the
-# cpython library for the version of python (can be found
-# using from importlib.machinery import EXTENSION_SUFFIXES).
-py_ver_default = "3.10"
-py_ver_lib = "310"
-py_ver_lib_list = [
-    "{0}.abi3.so",
-    "{0}.cpython-{1}.so".format("{0}", py_ver_lib),
-    "64/{0}.abi3.so",
-    "64/{0}.cpython-{1}.so".format("{0}", py_ver_lib),
+py_ver_default = sysconfig.get_config_var("py_version_short")  # 3.nn
+py_ver_lib = sysconfig.get_config_var("py_version_nodot")  # 3nn
+# .cpython-3nn-x86_64-pc-solaris2.so
+ext_suffix = sysconfig.get_config_var("EXT_SUFFIX")
+# The plain .so suffix is covered by mod_pats below.
+py_ver_lib_list = ["{0}" + s for s in EXTENSION_SUFFIXES if s != ".so"] + [
+    "64/{0}" + s for s in EXTENSION_SUFFIXES if s != ".so"
 ]
 
 mod_pats = [
