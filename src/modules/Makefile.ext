@@ -26,7 +26,8 @@ PYLDFLAGS = $(PYLDFLAGS.cmd:sh)
 ROOTPYPKG= $(ROOT)/usr/lib/python$(USEPY)/vendor-packages/pkg
 
 EXTENSIONS= actions/_actions actions/_common _varcet _misc solver elf
-SOBJ= $(EXTENSIONS:%=%.cpython-$(SUSEPY)-$(TRIPLET).so)
+#SOBJ= $(EXTENSIONS:%=%.cpython-$(SUSEPY)-$(TRIPLET).so)
+SOBJ= $(EXTENSIONS:%=%.cpython-$(SUSEPY).so)
 
 actions/_actions.cpython-%.so	:= SOURCES = actions/_actions.c
 actions/_common.cpython-%.so	:= SOURCES = actions/_common.c

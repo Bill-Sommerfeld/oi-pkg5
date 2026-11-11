@@ -48,7 +48,7 @@ check := TARGET = check
 packages := TARGET = install
 test := TARGET = install
 
-SUBDIRS=cffi_src modules brand zoneproxy util man po svc web
+SUBDIRS=cffi_src modules brand util man po svc web
 brand: cffi_src modules util $(EXTMODULES)
 
 all: $(SUBDIRS)

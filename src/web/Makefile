@@ -17,7 +17,7 @@ ROOTUSRSHARELIB = $(ROOTUSRSHARE)/lib
 ROOTPKGWEB = $(ROOTUSRSHARELIB)/pkg/web
 
 THEMESDIR = $(ROOTPKGWEB)/_themes
-THEMES = default omnios.org
+THEMES = default # omnios.org
 
 DIRS = \
        $(ROOTPKGWEB) \
@@ -69,8 +69,7 @@ all:
 install: $(DIRS) \
 	$(FILES:%=$(ROOTPKGWEB)/%) \
 	$(THEME_SHARED:%=$(THEMESDIR)/%) \
-	$(THEME_DEFAULT:%=$(THEMESDIR)/default/%) \
-	$(THEME_OOCE:%=$(THEMESDIR)/omnios.org/%)
+	$(THEME_DEFAULT:%=$(THEMESDIR)/default/%)
 
 check clean clobber:
 

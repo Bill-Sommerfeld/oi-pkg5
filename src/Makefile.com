@@ -37,7 +37,6 @@ CPPFLAGS = -D_REENTRANT -D_POSIX_PTHREAD_SEMANTICS
 # The version of python used by the scripts, and the 'primary' version in
 # packaging, which is transformed into the others
 PYVERSION = 3.14
-# The full set of versions for which modules are delivered
 PYVERSIONS = 3.14 3.9
 SHELL= /usr/bin/ksh93
 INSTALL = /usr/sbin/install
