@@ -61,6 +61,12 @@ try:
     import pkg.server.repository as sr
     import pkg.smf as smf
     from pkg.client.pkgdefs import EXIT_OK, EXIT_OOPS, EXIT_BADOPT, EXIT_FATAL
+
+    from pkg.client import global_settings
+    from pkg.client.debugvalues import DebugValues
+    from pkg.misc import msg, PipeError
+
+
 except KeyboardInterrupt:
     import sys
 

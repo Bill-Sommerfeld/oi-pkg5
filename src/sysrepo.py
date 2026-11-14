@@ -45,6 +45,7 @@ try:
 
     from mako.template import Template
     from urllib.parse import urlparse
+    from urllib.request import build_opener, HTTPRedirectHandler
 
     from pkg.client import global_settings
     from pkg.misc import msg, PipeError
