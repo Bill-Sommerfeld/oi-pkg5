@@ -43,6 +43,11 @@ CONSTRAINT_BRANCH_MINOR = 102
 CONSTRAINT_SEQUENCE = 300
 
 
+# On older pythons, patch datetime to add the Python 3.11 datetime.UTC alias
+if 'UTC' not in datetime.__dict__:
+    datetime.UTC = datetime.timezone.utc
+
+
 class VersionError(Exception):
     """Base exception class for all version errors."""
 
