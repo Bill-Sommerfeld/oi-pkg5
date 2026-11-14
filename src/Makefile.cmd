@@ -30,7 +30,9 @@ BINS = \
 	pkgsign
 
 LIBS = \
-	pkg.depotd
+	pkg.depotd \
+	pkg.depot-config \
+	pkg.sysrepo
 
 TARGETS= $(BINS:%=$(ROOTUSRBIN)/%) $(LIBS:%=$(ROOTUSRLIB)/%)
 
@@ -47,6 +49,8 @@ $(ROOTUSRBIN)/pkgsend		:= SRC = publish.py
 $(ROOTUSRBIN)/pkgrecv		:= SRC = pull.py
 $(ROOTUSRBIN)/pkgsign		:= SRC = sign.py
 $(ROOTUSRLIB)/pkg.depotd	:= SRC = depot.py
+$(ROOTUSRLIB)/pkg.depot-config	:= SRC = depot-config.py
+$(ROOTUSRLIB)/pkg.sysrepo	:= SRC = sysrepo.py
 
 all clean clobber:
 
