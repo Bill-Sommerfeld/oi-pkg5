@@ -36,11 +36,9 @@ CPPFLAGS = -D_REENTRANT -D_POSIX_PTHREAD_SEMANTICS
 
 # The version of python used by the scripts, and the 'primary' version in
 # packaging, which is transformed into the others
-PYTHON_VERSION = 3.9
-
+PYVERSION = 3.14
 # The full set of versions for which modules are delivered
-PYTHON_VERSIONS = 3.9
-
+PYVERSIONS = 3.14 3.9
 SHELL= /usr/bin/ksh93
 INSTALL = /usr/sbin/install
 CTFCONVERT = /opt/onbld/bin/i386/ctfconvert
@@ -59,6 +57,6 @@ PYCOMPILE_OPTS = -m compileall -j0 -f --invalidation-mode timestamp
 PRE_HASH=	pre\#
 HASH=		$(PRE_HASH:pre\%=%)
 
-PEP8 = /usr/bin/pep8-$(PYTHON_VERSION)
-PYTHON = /usr/bin/python$(PYTHON_VERSION)
-PYTHON_ROOT= usr/lib/python$(PYTHON_VERSION)
+PEP8 = /usr/bin/pep8-$(PYVERSION)
+PYTHON = /usr/bin/python$(PYVERSION)
+PYTHON_ROOT= usr/lib/python$(PYVERSION)
