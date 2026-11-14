@@ -31,6 +31,7 @@ packaging object.  This contains the attributes necessary to create
 a new user."""
 
 import errno
+import os
 
 from pkg.actions import generic
 
