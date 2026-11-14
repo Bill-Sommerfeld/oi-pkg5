@@ -93,11 +93,12 @@ LoadModule unixd_module libexec/mod_unixd.so
 <%!
     import os
     import sys
+    import sysconfig
 %>
 <%
         context.write("""
 LoadModule wsgi_module libexec/mod_wsgi-{0}.so
-""".format(sys.version[:3]))
+""".format(sysconfig.get_config_var('py_version_short')))
 %>
 
 #
