@@ -19,7 +19,7 @@ clean := TARGET = clean
 clobber := TARGET = clobber
 install := TARGET = install
 
-SUBDIRS = misc publish/transforms mkcert
+SUBDIRS = apache2 misc publish/transforms mkcert
 PKGLIBFILES = opensolaris.org.sections pkglintrc
 
 ROOTPKGLIB = $(ROOTUSRSHARE)/lib/pkg
