@@ -33,6 +33,7 @@ import os
 import re
 import subprocess
 import sys
+import sysconfig
 import unittest
 
 from importlib.machinery import EXTENSION_SUFFIXES
