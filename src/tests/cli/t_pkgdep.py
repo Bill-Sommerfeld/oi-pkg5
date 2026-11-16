@@ -1275,6 +1275,8 @@ file NOHASH group=bin mode=0555 owner=root path=c/bin/perl variant.foo=c
         opts = ["-R'{0}'".format(rp) for rp in run_paths]
         if bit64:
             opts.append("-m64")
+        else:
+            opts.append("-m32")
         if shared_lib:
             # Always link to libc; the compiler may not.
             opts.append("-lc")
