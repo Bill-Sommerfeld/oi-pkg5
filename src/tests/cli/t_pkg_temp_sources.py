@@ -558,7 +558,7 @@ Packaging Date: {quux10_pkg_date}
        Version: 1.0
         Branch: None
 Packaging Date: {signed10_pkg_date}
-          Size: 10.08 kB
+          Size: 10.37 kB
           FMRI: {signed10_pkg_fmri}
 """.format(
             **{
