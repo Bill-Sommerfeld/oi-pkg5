@@ -28,6 +28,7 @@ import mako
 import http.client
 import os
 import re
+import queue
 import shutil
 import sys
 import tempfile
