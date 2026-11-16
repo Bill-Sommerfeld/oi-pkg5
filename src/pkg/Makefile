@@ -69,7 +69,7 @@ MANIFESTS.cmd     = \
 	echo "$$m" | while read name build; do \
 		[[ $$build -ge $${buildnum%%.*} ]] && echo $$name; \
 	done | sed -e 's/:/\\:/g'
-MANIFESTS         = $(MANIFESTS.cmd:sh)
+#MANIFESTS         = $(MANIFESTS.cmd:sh)
 ALL_MANIFESTS:sh  = \
 	cd manifests; \
 	print *.p5m | sed -e 's/:/\\:/g'; \
