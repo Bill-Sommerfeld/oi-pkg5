@@ -63,6 +63,7 @@ import pty
 import pwd
 import re
 import ssl
+import sysconfig
 import textwrap
 import threading
 import traceback
@@ -1256,7 +1257,7 @@ class _CombinedResult(_OverTheWireResults):
             setattr(self, n, v)
 
 
-class _Pkg5TestResult(unittest._TextTestResult):
+class _Pkg5TestResult(unittest.TextTestResult):
     baseline = None
     machsep = "|"
 
@@ -5125,6 +5126,11 @@ class ApacheController(object):
             self.__tc.debugresult(result, expected, msg)
 
     def start(self):
+        pyver = sysconfig.get_config_var('py_version_short')
+        wsgi_path = f'/usr/apache2/2.4/libexec/mod_wsgi-{pyver}.so'
+        if not os.path.exists(wsgi_path):
+            raise TestSkippedException(f'Apache WSGI plugin {wsgi_path} not installed')
+
         if self not in self.__tc.acs.values():
             # An attempt to start an ApacheController that has not
             # been registered can result in it not getting cleaned
