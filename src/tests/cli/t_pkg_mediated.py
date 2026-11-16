@@ -1125,7 +1125,7 @@ python\tlocal\t2.7\tlocal\t\t
         check_not_exists(gen_python_links())
         self.pkg("verify")
         self.pkg("set-mediator -vvv -V '' -I unladen-swallow@3.5 python")
-        check_target(gen_python_links(), "python3.11-unladen-swallow")
+        check_target(gen_python_links(), "python3.9-unladen-swallow")
         self.__assert_mediation_matches(
             """\
 python\tsystem\t3.5\tlocal\tunladen-swallow@3.5\t
