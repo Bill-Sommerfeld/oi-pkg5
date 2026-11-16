@@ -34,6 +34,7 @@ import copy
 import glob
 import os
 import shutil
+import sysconfig
 
 import pkg.client.api_errors as apx
 import pkg.client.transport.exception as tx
@@ -485,6 +486,7 @@ test4\ttrue\ttrue\ttrue\t\t\t\t
                 "pidfile": os.path.join(instance_dir, "httpd.pid"),
                 "port": https_port,
                 "proxied-server": pc.url,
+                "py_version_short": sysconfig.get_config_var("py_version_short"),
                 "server-ca-cert": os.path.join(
                     self.raw_trust_anchor_dir,
                     "{0}_cert.pem".format(pc.client_ta),
@@ -2915,7 +2917,7 @@ LoadModule proxy_module libexec/mod_proxy.so
 LoadModule proxy_connect_module libexec/mod_proxy_connect.so
 LoadModule proxy_http_module libexec/mod_proxy_http.so
 LoadModule unixd_module libexec/mod_unixd.so
-LoadModule wsgi_module libexec/mod_wsgi-2.7.so
+LoadModule wsgi_module libexec/mod_wsgi-{py_version_short}.so
 
 <IfModule unixd_module>
 #
