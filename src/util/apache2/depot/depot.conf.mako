@@ -90,8 +90,8 @@ for repo_prefix in repo_prefixes:
                 # that have got a publisher included in the URI.
                 context.write(
                     "RewriteRule ^/{root}{repo_prefix}manifest/0/.*$ "
-                    "%{{THE_REQUEST}} [NE,C]\n".format(**locals()))
-                context.write("RewriteRule ^GET\\ "
+                    "%{{THE_REQUEST}} [NE,UnsafePrefixStat,C]\n".format(**locals()))
+                context.write("RewriteRule ^/?GET\\ "
                     "/{root}{repo_prefix}manifest/0/([^@]+)@([^\\ ]+)(\\ HTTP/1.1)$ "
                     "/{root}{repo_prefix}{pub}/publisher/{pub}/pkg/$1/$2 [NE,PT,C]\n"
                    .format(**locals()))
@@ -179,9 +179,9 @@ for repo_prefix in repo_prefixes:
         root = context.get("sroot")
         context.write(
             "RewriteRule ^/{root}{repo_prefix}{pub}/manifest/0/.*$ "
-            "%{{THE_REQUEST}} [NE,C]\n".format(**locals()))
+            "%{{THE_REQUEST}} [NE,UnsafePrefixStat,C]\n".format(**locals()))
 
-        context.write("RewriteRule ^GET\\ "
+        context.write("RewriteRule ^/?GET\\ "
             "/{root}{repo_prefix}{pub}/manifest/0/([^@]+)@([^\\ ]+)(\\ HTTP/1.1)$ "
             "/{root}{repo_prefix}{pub}/publisher/{pub}/pkg/$1/$2 [NE,PT,C]\n"
            .format(**locals()))

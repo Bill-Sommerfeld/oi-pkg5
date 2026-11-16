@@ -462,9 +462,9 @@ SSLProxyProtocol all
                         #  -> '/pkg5-nightly/abcdef/publisher/pkg5-nightly/pkg/package%2Fsysrepo/0.5.11%2C5.11-0.159%3A20110308T011843Z'
 </%doc><%
                         context.write("RewriteRule ^/{pub}/{hash}/manifest/0/.*$ "
-                            "%{{THE_REQUEST}} [NE,C]\n".format(**locals()))
+                            "%{{THE_REQUEST}} [NE,UnsafePrefixStat,C]\n".format(**locals()))
 
-                        context.write("RewriteRule ^GET\\ "
+                        context.write("RewriteRule ^/?GET\\ "
                             "/{pub}/{hash}/manifest/0/([^@]+)@([^\\ ]+)(\\ HTTP/1.1)$ "
                             "/{pub}/{hash}/publisher/{pub}/pkg/$1/$2 [NE,PT,C]\n"
                            .format(**locals()))
