@@ -58,8 +58,8 @@ py3_abi_suffixes = [
     s for s in EXTENSION_SUFFIXES if s not in (py3_ext_suffix, ".so")
 ]
 
-py_ver_default = py3_ver
-py_ver_other = py2_ver
+py_ver_default = "3.14"
+py_ver_other = "3.9"
 
 
 class TestPkgdepBasics(pkg5unittest.SingleDepotTestCase):

@@ -74,7 +74,7 @@ mod_pats = [
 # has two code paths, one that uses the native module importer and one that
 # fires off a subprocess (depthlimited.py). So there is a need to verify the
 # output from both code paths.
-py_ver_other = "2.7"
+py_ver_other = "3.9"
 
 
 class TestDependencyAnalyzer(pkg5unittest.Pkg5TestCase):
