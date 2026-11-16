@@ -1520,8 +1520,7 @@ publisher\tprefix\texample.net
         # Test that removing a package when no files have been published
         # works (bug 18424).
         published = self.pkgsend_bulk(src_repo, self.zoo10)
-        # XXX asserts on 2nd removal attempt if we don't set publisher
-        self.pkgrepo("remove -p test -s {0} zoo".format(src_repo))
+        self.pkgrepo("remove -s {0} zoo".format(src_repo))
 
         # Reset the src_repo for the rest of the test.
         shutil.rmtree(src_repo)
@@ -1770,7 +1769,8 @@ publisher\tprefix\texample.net
 
         # ...which meant remove could not be used on such a
         # repository at all.
-        self.pkgrepo("remove -s {0} zoo".format(repo_path))
+        # XXX asserts on 2nd removal attempt if we don't set publisher
+        self.pkgrepo("remove -p test -s {0} zoo".format(repo_path))
         self.assertTrue(not os.path.exists(mpath))
 
         # Cleanup.
