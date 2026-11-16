@@ -5181,10 +5181,12 @@ class ApacheController(object):
                 rc = self.__repo_hdl.poll()
                 if rc is not None:
                     self.__state = "stopped"
+                    (stdout_data, stderr_data) = self.__repo_hdl.communicate()
                     raise ApacheStateException(
                         "Apache "
                         "exited unexpectedly while "
-                        "starting (exit code {0:d})".format(rc)
+                        "starting (exit code {0:d})".format(rc),
+                        stderr_data
                     )
 
                 if self.is_alive():
