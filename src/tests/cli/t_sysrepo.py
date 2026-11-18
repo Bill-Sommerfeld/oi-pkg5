@@ -45,7 +45,9 @@ import shutil
 import stat
 import sys
 import time
+from urllib.error import HTTPError
 from urllib.parse import urlparse, unquote
+from urllib.request import urlopen
 
 import pkg.misc as misc
 import pkg.json_wrapper as json
