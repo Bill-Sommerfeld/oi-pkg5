@@ -19,40 +19,17 @@ clean := TARGET = clean
 clobber := TARGET = clobber
 install := TARGET = install
 
-PKGDEPOTFILES = depot_httpd.conf.mako depot.conf.mako depot_httpd_ssl_protocol.conf depot_index.py
-PKGSYSREPOFILES = sysrepo_httpd.conf.mako sysrepo_publisher_response.mako sysrepo_p5p.py
+SUBDIRS = depot sysrepo
 
-ROOTETCPKG = $(ROOTETC)/pkg
-ROOTETCPKGDEPOT = $(ROOTETCPKG)/depot
-ROOTETCPKGSYSREPO = $(ROOTETCPKG)/sysrepo
+all clean clobber: $(SUBDIRS)
 
-FILES= $(PKGDEPOTFILES:%=$(ROOTETCPKGDEPOT)/%) $(PKGSYSREPOFILES:%=$(ROOTETCPKGSYSREPO)/%)
+install: $(SUBDIRS)
 
-install: $(FILES)
+$(SUBDIRS): FRC
+	@cd $@; pwd; $(MAKE) $(TARGET)
 
 check:
 
-$(ROOTETCPKG):
-	$(MKDIR) $(@D)
+FRC:
 
-$(ROOTETCPKG)/%: %
-	$(MKDIR) $(@D)
-	$(RM) $@; $(INSTALL) -f $(@D) -m 0444 $<
 
-$(ROOTETCPKGDEPOT):
-	$(MKDIR) $(@D)
-
-$(ROOTETCPKGSYSREPO):
-	$(MKDIR) $(@D)
-
-$(ROOTETCPKGDEPOT)/%: %
-	$(MKDIR) $(@D)
-	$(RM) $@; $(INSTALL) -f $(@D) -m 0444 $<
-
-$(ROOTETCPKGSYSREPO)/%: %
-	$(MKDIR) $(@D)
-	$(RM) $@; $(INSTALL) -f $(@D) -m 0444 $<
-
-clean:
-
-all:
