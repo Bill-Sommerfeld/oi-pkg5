@@ -225,24 +225,32 @@ class PipeFile(object):
         """Read at most size bytes from the pipe.
         Can block waiting for input."""
 
-        if self.__readfh is not None:
-            # read from the fd that we received over the pipe
-            data = self.__readfh.read(size)
-            if data:
-                return data
-            # the fd we received over the pipe is empty
-            self.__readfh = None
+        buf = b"" if self.__http_enc else ""
+        while size == -1 or size > 0:
+            if self.__readfh is not None:
+                # read from the fd that we received over the pipe
+                data = self.__readfh.read(size)
+                if data:
+                    buf += data
+                    if size == -1:
+                        break
+                    size -= len(data)
+                    if size <= 0:
+                        break
+                # the fd we received over the pipe is empty
+                self.__readfh = None
 
-        # recieve a file descriptor from the pipe
-        fd = self.recvfd()
-        if fd == -1:
-            return b"" if self.__http_enc else ""
-        # With HTTP encapsulation our reader is http.client or
-        # http.server: they count Content-Length in bytes and join
-        # the chunks we return with b"".join(), so return bytes.
-        self.__readfh = os.fdopen(fd, "rb" if self.__http_enc else "r")
-        # return data from the received fd
-        return self.read(size)
+            # recieve a file descriptor from the pipe
+            fd = self.recvfd()
+            if fd == -1:
+                return buf
+
+            # With HTTP encapsulation our reader is http.client or
+            # http.server: they count Content-Length in bytes and join
+            # the chunks we return with b"".join(), so return bytes.
+            self.__readfh = os.fdopen(fd, "rb" if self.__http_enc else "r")
+
+        return buf
 
     # For Python 3: self.fp requires a readinto method.
     def readinto(self, b):
