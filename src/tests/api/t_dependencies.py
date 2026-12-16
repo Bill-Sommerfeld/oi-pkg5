@@ -58,9 +58,7 @@ py_ver_lib = sysconfig.get_config_var("py_version_nodot")  # 3nn
 # .cpython-3nn-x86_64-pc-solaris2.so
 ext_suffix = sysconfig.get_config_var("EXT_SUFFIX")
 # The plain .so suffix is covered by mod_pats below.
-py_ver_lib_list = ["{0}" + s for s in EXTENSION_SUFFIXES if s != ".so"] + [
-    "64/{0}" + s for s in EXTENSION_SUFFIXES if s != ".so"
-]
+py_ver_lib_list = ["{0}" + s for s in EXTENSION_SUFFIXES if s != ".so"]
 
 mod_pats = [
     "{0}/__init__.py",
@@ -68,7 +66,6 @@ mod_pats = [
     "{0}.pyc",
     "{0}.pyo",
     "{0}.so",
-    "64/{0}.so",
 ] + py_ver_lib_list
 
 # This is a second version of python used because the python dependency checker

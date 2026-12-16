@@ -79,9 +79,7 @@ class ModuleInfo(object):
                 self.patterns += ["{{0}}{0}".format(s) for s in suffixes]
             except KeyError:
                 suffixes = EXTENSION_SUFFIXES
-                self.patterns += ["{{0}}{0}".format(s) for s in suffixes] + [
-                    "64/{{0}}{0}".format(s) for s in suffixes
-                ]
+                self.patterns += ["{{0}}{0}".format(s) for s in suffixes]
         self.dirs = sorted(dirs)
 
     def make_package(self):
