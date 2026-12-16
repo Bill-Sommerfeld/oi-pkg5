@@ -2578,7 +2578,7 @@ PUBLISHER\tSTICKY\tSYSPUB\tENABLED\tTYPE\tSTATUS\tURI\tPROXY
         # remove the test12 pub.
         self.__set_responses("test1")
         self.pkg("list -afH")
-        expected = "example_pkg 1.0-0 ---\n" "foo (test12) 1.0-0 i--\n"
+        expected = "example_pkg 1.0-0 ---\n" "foo (test12) 1.0-0 im-\n"
         output = self.reduceSpaces(self.output)
         self.assertEqualDiff(expected, output)
 
@@ -2588,7 +2588,7 @@ PUBLISHER\tSTICKY\tSYSPUB\tENABLED\tTYPE\tSTATUS\tURI\tPROXY
         expected = (
             "bar (test12) 1.0-0 ---\n"
             "example_pkg 1.0-0 ---\n"
-            "foo (test12) 1.0-0 i--\n"
+            "foo (test12) 1.0-0 im-\n"
         )
         output = self.reduceSpaces(self.output)
         self.assertEqualDiff(expected, output)
@@ -2600,7 +2600,7 @@ PUBLISHER\tSTICKY\tSYSPUB\tENABLED\tTYPE\tSTATUS\tURI\tPROXY
             "bar (test12) 1.0-0 ---\n"
             "example_pkg 1.0-0 ---\n"
             "foo (test12) 1.1-0 ---\n"
-            "foo (test12) 1.0-0 i--\n"
+            "foo (test12) 1.0-0 im-\n"
         )
         output = self.reduceSpaces(self.output)
         self.assertEqualDiff(expected, output)
@@ -2616,7 +2616,7 @@ PUBLISHER\tSTICKY\tSYSPUB\tENABLED\tTYPE\tSTATUS\tURI\tPROXY
             "bar (test12) 1.0-0 ---\n"
             "example_pkg 1.0-0 ---\n"
             "foo (test12) 1.1-0 ---\n"
-            "foo (test12) 1.0-0 i--\n"
+            "foo (test12) 1.0-0 im-\n"
         )
         output = self.reduceSpaces(self.output)
         self.assertEqualDiff(expected, output)
@@ -2628,7 +2628,7 @@ PUBLISHER\tSTICKY\tSYSPUB\tENABLED\tTYPE\tSTATUS\tURI\tPROXY
             "bar (test12) 1.1-0 ---\n"
             "bar (test12) 1.0-0 ---\n"
             "example_pkg 1.0-0 ---\n"
-            "foo (test12) 1.0-0 i--\n"
+            "foo (test12) 1.0-0 im-\n"
         )
         output = self.reduceSpaces(self.output)
         self.assertEqualDiff(expected, output)
@@ -2703,7 +2703,7 @@ PUBLISHER\tSTICKY\tSYSPUB\tENABLED\tTYPE\tSTATUS\tURI\tPROXY
         # the client should only see the installed package.
         self.pkg("refresh")
         self.pkg("list -afH")
-        expected = "example_pkg 1.0-0 i--\n"
+        expected = "example_pkg 1.0-0 im-\n"
         output = self.reduceSpaces(self.output)
         self.assertEqualDiff(expected, output)
 
@@ -2719,7 +2719,7 @@ PUBLISHER\tSTICKY\tSYSPUB\tENABLED\tTYPE\tSTATUS\tURI\tPROXY
         expected = (
             "bar 1.1-0 ---\n"
             "bar 1.0-0 ---\n"
-            "example_pkg 1.0-0 i--\n"
+            "example_pkg 1.0-0 im-\n"
             "foo 1.0-0 ---\n"
         )
         output = self.reduceSpaces(self.output)
