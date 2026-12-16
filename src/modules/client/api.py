@@ -783,6 +783,9 @@ in the environment or by setting simulate_cmdpath in DebugValues."""
                 be_template = be_template.replace("%d", date)
                 be_template = be_template.replace("%D", date.replace(".", ""))
 
+        if not be_template or len(be_template) == 0:
+            return
+
         be = bootenv.BootEnv(self._img)
         self.__be_name = be.get_new_be_name(new_bename=be_template)
 
