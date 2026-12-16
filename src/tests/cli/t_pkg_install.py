@@ -3881,6 +3881,13 @@ adm
         )
         self.assertTrue("environment: livetest" in self.output)
 
+        # force auto-be-name to something that doesn't cause trauma
+        # in the test environment
+        self.pkg(
+            "--debug simulate_live_root={0} "
+            "set-property auto-be-name dummy-%r".format(self.get_img_path())
+        )
+
         # Install the package (no new BE)
         self.pkg(
             "--debug simulate_live_root={0} install "
