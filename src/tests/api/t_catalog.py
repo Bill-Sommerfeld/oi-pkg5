@@ -1239,10 +1239,11 @@ class TestCatalogueFormats(pkg5unittest.Pkg5TestCase):
 
     def test_catalogue_ascii_hex(self):
         # Check that an ascii-encoded unicode point containing hex
-        # digits is properly encoded. simplejson uses lower case
-        # hex digits and the switch to rapidjson started using
-        # upper-case. This test confirms that the JSON serialiser
-        # is using lower case (or the checksum will not match)
+        # digits is properly encoded. OI long ago switched to rapidjson
+        # which uses upper-case hex digits in unicode characters.
+        # This test confirms that the JSON serialiser
+        # is using upper case (or the checksum will not match)
+        # OmniOS uses lower case.
         c = catalog.Catalog(meta_root=self.test_root)
         f = fmri.PkgFmri("pkg:/test@1.0,5.11-1:20070101T120000Z")
         f.set_publisher("opensolaris.org")
@@ -1256,7 +1257,8 @@ class TestCatalogueFormats(pkg5unittest.Pkg5TestCase):
         c.save(fmt="ascii")
         self.assertEqual(
             c.signatures["catalog.summary.C"],
-            {"sha-1": "4991afea14ad5e4c990a05a3d3f287eacc62f37c"},
+            #{"sha-1": "4991afea14ad5e4c990a05a3d3f287eacc62f37c"},
+            {"sha-1": "2026322c268ecf91dce6d5f10dcd95e157d265a9"},
         )
 
     def test_catalogue_formats(self):
