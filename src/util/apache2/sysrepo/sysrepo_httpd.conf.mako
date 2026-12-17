@@ -81,6 +81,11 @@ WSGIScriptAlias /wsgi_p5p ${sysrepo_template_dir}/sysrepo_p5p.py
 WSGIDaemonProcess sysrepo processes=1 threads=21 user=pkg5srv group=pkg5srv display-name=pkg5_sysrepo inactivity-timeout=120
 WSGIProcessGroup sysrepo
 WSGISocketPrefix ${sysrepo_runtime_dir}/wsgi
+
+# Modules in compiled C failed to load in python 3.14 without this setting
+# Revisit once we can load pkg.actions in a subintepreter in recent python
+WSGIApplicationGroup %{GLOBAL}
+
 # don't accept requests over 100k
 LimitRequestBody 102400
 # ensure our wsgi application can get its runtime directory

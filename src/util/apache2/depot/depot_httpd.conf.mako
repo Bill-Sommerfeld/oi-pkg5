@@ -135,6 +135,10 @@ AddOutputFilterByType DEFLATE text/html application/javascript text/css text/pla
 # We only alias a specific script, not all files in ${template_dir}
 WSGIScriptAlias ${sroot}/depot ${template_dir}/depot_index.py
 
+# Modules in compiled C failed to load in python 3.14 without this setting
+# Revisit once we can load pkg.actions in a subintepreter in recent python
+WSGIApplicationGroup %{GLOBAL} 
+
 # We set a 5 minute inactivity timeout: if no requests have been received in the
 # last 5 minutes and no requests are currently being processed, mod_wsgi shuts
 # down the Python interpreter. An exception is made for index-refresh
@@ -146,7 +150,8 @@ WSGIScriptAlias ${sroot}/depot ${template_dir}/depot_index.py
                 context.write("""
 WSGIDaemonProcess pkgdepot processes=1 threads=21 user=pkg5srv group=pkg5srv display-name=pkg5_depot inactivity-timeout=300 python-path={0}/usr/lib/python{1}
 SetEnv PKG5_TEST_PROTO {2}
-""".format(test_proto, sys.version[:3], test_proto))
+SetEnv PYTHONPATH {0}/usr/lib/python{1}/vendor-packages
+""".format(test_proto, sysconfig.get_config_var('py_version_short'), test_proto))
         else:
                 context.write("""
 WSGIDaemonProcess pkgdepot processes=1 threads=21 user=pkg5srv group=pkg5srv display-name=pkg5_depot inactivity-timeout=300
